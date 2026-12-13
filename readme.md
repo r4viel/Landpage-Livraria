@@ -1,78 +1,126 @@
-# Planejamento do projeto
+# Projeto Livraria Entre Páginas
 
-1. Qual é o tema do projeto?
-    O tema escolhido foi uma livraria
+## 1. Informações do projeto
 
-2. Qual é o objetivo da página?
-    criar uma pagina destinada a compra de livros 
+- **Nome:** Livraria Entre Páginas
+- **Disciplina:** Design Web 1M
+- **Tema:** Catálogo virtual de livros
+- **Tecnologias:** HTML5, CSS3 e JavaScript puro.
 
-3. Para quem essa página está sendo criada?
-    Leitores de diversos generos literarios e faixas etarias
+### Integrantes
+- Mariana Sophia
+- João Felipe
+- Rayane Mara
+- Emanoelle Dafnee
 
-4. Quais seções a página terá?
-    uma seção pra cada estilo de livro, contato e carrinho
+## 2. Tema, objetivo e público-alvo
 
-5. Quais componentes simples serão necessários?
-    botões, links, imagens, paragrafos, etc.
+O projeto consiste no desenvolvimento de uma interface web interativa para uma livraria fictícia chamada **Entre Páginas**.
 
-6. Quais componentes compostos serão necessários?
-    Navbar, sections para cada genero literario, 
+O objetivo é apresentar um catálogo de livros organizado por categorias, permitindo que os usuários encontrem obras de seu interesse por meio de pesquisas e filtros. A interface também oferece informações detalhadas sobre cada livro e um formulário de inscrição para um clube de leitura.
 
-7. Quais componentes terão variantes visuais?
-    Os "cards" dos livros de cada genero literario diferente terá uma cor de destaque diferente
+**Público-alvo:** leitores de diferentes faixas etárias e interessados em diversos gêneros literários.
 
-8. Quais componentes serão reutilizados em mais de uma parte da interface?
-    Os "cards" dos livros de cada categoria  
+## 3. Planejamento e organização da interface
 
-9. Como será a organização geral da página no wireframe?
-    Pagina principal
-    ┌─────────────────────────────────────┐
-    │ Navbar: logo | links | botão        │
-    ├─────────────────────────────────────┤
-    │ Hero: título | texto | botão        │
-    ├─────────────────────────────────────┤
-    │ Cards de livros em destaque         │
-    │ [Card] [Card] [Card]                │
-    ├─────────────────────────────────────┤
-    │ Rodapé                              │
-    └─────────────────────────────────────┘
-    Formulario de contato
-    ┌─────────────────────────────────────┐
-    │ Navbar: logo | links | botão        │
-    ├─────────────────────────────────────┤
-    │ Hero: título | texto | botão        │
-    ├─────────────────────────────────────┤
-    │ Formulario para contato|            │
-    │            botão de enviar          │
-    ├─────────────────────────────────────┤
-    │ Rodapé                              │
-    └─────────────────────────────────────┘
+### Seções planejadas
+- Página inicial;
+- Catálogo de livros organizado por gênero literário;
+- Formulário do clube de leitura;
+- Rodapé.
+
+### Componentes simples
+Botões, links, imagens, textos, parágrafos e campos de formulário.
+
+### Componentes compostos
+Barra de navegação (Navbar), seções de livros por gênero literário e cards de livros.
+
+### Variantes visuais
+Os cards de livros apresentam cores de destaque diferentes de acordo com o gênero literário, contribuindo para a identificação visual de cada categoria.
+
+### Componentes reutilizados
+Os cards de livros são reutilizados nas diferentes categorias, mantendo um padrão visual e estrutural na página.
+
+### Wireframe — Página principal
+
+┌─────────────────────────────────────┐
+│ Navbar: logo | links | botão        │
+├─────────────────────────────────────┤
+│ Hero: título | texto | botão        │
+├─────────────────────────────────────┤
+│ Cards de livros em destaque         │
+│ [Card] [Card] [Card]                │
+├─────────────────────────────────────┤
+│ Rodapé                              │
+└─────────────────────────────────────┘
 
 
+### Wireframe — Área de formulário
 
-# Projeto Livraria entre Páginas
+┌─────────────────────────────────────┐
+│ Navbar: logo | links | botão        │
+├─────────────────────────────────────┤
+│ Hero: título | texto                │
+├─────────────────────────────────────┤
+│ Formulário do clube de leitura      │
+│          Botão de enviar            │
+├─────────────────────────────────────┤
+│ Rodapé                              │
+└─────────────────────────────────────┘
 
-Este projeto consiste numa plataforma web para uma biblioteca digital, desenvolvida com HTML5 e CSS3 puro, focada em semântica, responsividade e componentização (BEM).
+## 4. Funcionalidades implementadas
 
-## Funcionalidades e Estrutura
+- **Catálogo dinâmico:** apresentação de 15 livros cadastrados em um array de objetos JavaScript.
+- **Pesquisa por texto:** permite localizar livros pelo título, autor ou categoria.
+- **Normalização de texto:** permite realizar pesquisas sem considerar diferenças entre letras maiúsculas, minúsculas e acentos.
+- **Filtros por categoria:** possibilita selecionar livros de acordo com as categorias Terror, Romance, Mistério e Fantasia.
+- **Limpeza de filtros:** permite apagar a pesquisa e restaurar a exibição de todos os livros.
+- **Detalhes dos livros:** apresenta uma janela modal com capa, título, autor, categoria e descrição da obra.
+- **Painel de pesquisa:** botão que abre e fecha o campo de pesquisa.
+- **Clube de leitura:** formulário que simula a inscrição do usuário e apresenta uma mensagem de confirmação.
+- **Responsividade:** adaptação da interface para diferentes tamanhos de tela.
 
-- **`index.html`**: Página principal contendo o cabeçalho de navegação, destaques da biblioteca, seções de livros categorizadas por género literário, formulário de subscrição (CTA) e rodapé.
-- **`componentes.html`**: Guia de estilos (Style Guide / Mini Design System) demonstrando todos os componentes simples (botões, badges, alertas, inputs) e compostos isoladamente.
+## 5. Tecnologias e conceitos aplicados
 
-## Componentes e Variantes
+1. **HTML5:** estruturação da página e utilização de elementos semânticos.
+2. **CSS3:** estilização dos componentes, organização visual e responsividade.
+3. **JavaScript:** implementação das funcionalidades interativas.
+4. **Flexbox e Grid:** organização e alinhamento dos elementos da interface.
+5. **Media Queries:** adaptação do layout para diferentes tamanhos de tela.
+6. **Manipulação do DOM:** criação e atualização dinâmica dos cards de livros.
+7. **Eventos JavaScript:** utilização de eventos para pesquisa, filtros, botões e formulários.
+8. **Componentização:** organização de elementos reutilizáveis, mantendo consistência visual na interface.
 
-- **Botões (`.btn`)**: Criados com a variante base e extensões para ações específicas (`.btn--primary`, `.btn--secondary`, `.btn--danger`).
-- **Cards Por Género**:
-  - **Terror (`.cardTerror`)**: Fundo avermelhado suave (`#fff5f5`) e detalhes em vermelho escuro.
-  - **Romance (`.cardRomance`)**: Fundo rosa suave (`#fcf0f8`) e detalhes em tons de violeta.
-  - **Mistério (`.cardMistério`)**: Fundo azul-noite suave (`#f2f0f9`) e detalhes em índigo.
-  - **Fantasia (`.cardFantasia`)**: Fundo dourado/creme suave (`#fffdf0`) e detalhes em roxo/amarelo.
+## 6. Componentes e identidade visual
 
-## Tecnologias e Conceitos Aplicados
+A interface utiliza componentes reutilizáveis, como os cards dos livros, além de botões, campos de formulário, links e elementos de navegação.
 
-1. **CSS Grid**: Aplicado no layout das seções de livros para criar grelhas responsivas automáticas (`repeat(auto-fit, minmax(280px, 1fr))`).
-2. **Flexbox**: Utilizado na estrutura do cabeçalho (`.header`), nas listas de navegação, no alinhamento interno dos cards e no formulário.
-3. **Position**: Uso de `position: sticky` no menu superior para acompanhamento do scroll e `position: relative`/`absolute` em badges sobrepostas.
-4. **Float**: Aplicado na classe `.destaque__image--float` para fazer o texto fluir ao redor da imagem nos cards em destaque.
-5. **Responsividade**: *Media queries* aplicadas a breakpoints móveis (`768px`), reorganizando a navegação e ajustando formulários e grelhas para telas menores.
-6. **Metodologia BEM**: Nomenclatura baseada em *Block__Element--Modifier* para manter o código modular e legível.
+As categorias literárias possuem destaques visuais próprios, ajudando a diferenciar os gêneros e tornando a navegação mais intuitiva.
+
+## 7. Registro do uso de inteligência artificial
+
+Durante o desenvolvimento do projeto, foi utilizada a ferramenta ChatGPT como apoio para orientação, esclarecimento de dúvidas, organização e compreensão de algumas partes da implementação.
+
+A IA auxiliou principalmente nos seguintes pontos:
+
+**JavaScript — Pesquisa e filtragem:**
+
+A ferramenta orientou a criação e a organização das variáveis de controle `termoPesquisa` e `categoriaSelecionada`, além de explicar como desenvolver as funções `normalizarTexto()` e `obterLivrosFiltrados()`. Também auxiliou na compreensão da utilização de `filter()`, `includes()` e da normalização de caracteres para realizar pesquisas sem considerar acentos.
+
+**JavaScript — Painel de pesquisa:**
+
+A ferramenta orientou a implementação do evento de clique responsável por abrir e fechar o painel de pesquisa, explicando a utilização da propriedade `hidden`, do método `setAttribute()` e do método `focus()`.
+
+**JavaScript — Eventos de pesquisa e filtros:**
+
+A IA auxiliou na compreensão e implementação dos eventos responsáveis pelo envio da pesquisa, atualização dos resultados durante a digitação, seleção das categorias e limpeza dos filtros.
+
+**JavaScript — Janela modal:**
+
+A ferramenta explicou como localizar os dados de um livro pelo seu ID, organizar suas informações e apresentá-las em uma janela modal utilizando `showModal()` e `close()`.
+
+**HTML — Modal:**
+
+A ferramenta também orientou a utilização do elemento semântico `<dialog>`, explicando sua estrutura, a organização do conteúdo dinâmico e a função do botão responsável pelo fechamento da janela.
+
+A utilização da inteligência artificial teve caráter educativo e de apoio ao desenvolvimento. As orientações foram utilizadas para compreender a lógica, adaptar as implementações ao projeto e esclarecer dúvidas. O grupo permanece responsável pelo código desenvolvido, pelos testes e pela compreensão das funcionalidades apresentadas.
