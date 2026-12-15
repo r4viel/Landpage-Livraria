@@ -149,6 +149,12 @@ const mensagemResultados = document.getElementById("mensagem-resultados");
 const botaoAbrirPesquisa = document.getElementById("abrir-pesquisa");
 const painelPesquisa = document.getElementById("painel-pesquisa");
 
+const botaoAbrirFavoritos = document.getElementById("abrir-favoritos");
+const painelFavoritos = document.getElementById("painel-favoritos");
+const listaFavoritos = document.getElementById("lista-favoritos");
+const contadorFavoritos = document.getElementById("contador-favoritos");
+const limparFavoritos = document.getElementById("limpar-favoritos");
+
 const botoesCategoria = document.querySelectorAll(".nav__categoria");
 
 const modalLivro = document.getElementById("modal-livro");
@@ -163,6 +169,60 @@ const mensagemInscricao = document.getElementById("mensagem-inscricao");
 
 let termoPesquisa = "";
 let categoriaSelecionada = "Todas";
+let favoritos = carregarFavoritos();
+
+
+// carregar e salvar favoritos
+
+function carregarFavoritos() {
+
+    const dados = localStorage.getItem("livrosFavoritos");
+
+    if (!dados) {
+        return [];
+    }
+
+    try {
+        return JSON.parse(dados);
+    } catch (erro) {
+        return [];
+    }
+
+}
+
+function salvarFavoritos() {
+
+    localStorage.setItem("livrosFavoritos", JSON.stringify(favoritos));
+
+}
+
+function ehFavorito(id) {
+
+    return favoritos.includes(Number(id));
+
+}
+
+function alternarFavorito(id) {
+
+    const idNumero = Number(id);
+
+    if (ehFavorito(idNumero)) {
+
+        favoritos = favoritos.filter(function(item) {
+            return item !== idNumero;
+        });
+
+    } else {
+
+        favoritos.push(idNumero);
+
+    }
+
+    salvarFavoritos();
+    atualizarCatalogo();
+    renderizarFavoritos();
+
+}
 
 
 //normaliza os textos
@@ -233,6 +293,9 @@ function criarCartaoLivro(livro) {
     categoria.classList.add("livro-card__categoria");
     categoria.textContent = livro.categoria;
 
+    const acoes = document.createElement("div");
+    acoes.classList.add("livro-card__acoes");
+
     const botaoDetalhes = document.createElement("button");
     botaoDetalhes.type = "button";
     botaoDetalhes.classList.add("livro-card__botao");
@@ -240,6 +303,26 @@ function criarCartaoLivro(livro) {
 
     botaoDetalhes.dataset.acao = "detalhes";
     botaoDetalhes.dataset.id = livro.id;
+
+    const botaoFavorito = document.createElement("button");
+    botaoFavorito.type = "button";
+    botaoFavorito.classList.add("livro-card__favorito");
+
+    const estaFavoritado = ehFavorito(livro.id);
+
+    if (estaFavoritado) {
+        botaoFavorito.classList.add("favoritado");
+        botaoFavorito.textContent = "♥ Favoritado";
+    } else {
+        botaoFavorito.textContent = "♡ Favoritar";
+    }
+
+    botaoFavorito.setAttribute("aria-pressed", String(estaFavoritado));
+    botaoFavorito.dataset.acao = "favoritar";
+    botaoFavorito.dataset.id = livro.id;
+
+    acoes.appendChild(botaoDetalhes);
+    acoes.appendChild(botaoFavorito);
 
     if (livro.destaque) {
         const destaque = document.createElement("span");
@@ -251,7 +334,7 @@ function criarCartaoLivro(livro) {
     conteudo.appendChild(titulo);
     conteudo.appendChild(autor);
     conteudo.appendChild(categoria);
-    conteudo.appendChild(botaoDetalhes);
+    conteudo.appendChild(acoes);
 
     cartao.appendChild(imagem);
     cartao.appendChild(conteudo);
@@ -298,6 +381,87 @@ function atualizarCatalogo() {
 
 }
 
+// exibir lista de favoritos
+
+function renderizarFavoritos() {
+
+    listaFavoritos.innerHTML = "";
+
+    const livrosFavoritos = livros.filter(function(livro) {
+        return ehFavorito(livro.id);
+    });
+
+    contadorFavoritos.textContent = livrosFavoritos.length;
+
+    if (livrosFavoritos.length === 0) {
+
+        const mensagemVazia = document.createElement("p");
+        mensagemVazia.classList.add("favoritos-vazio");
+        mensagemVazia.textContent = "Você ainda não adicionou nenhum livro aos favoritos.";
+
+        listaFavoritos.appendChild(mensagemVazia);
+
+        limparFavoritos.hidden = true;
+
+        return;
+    }
+
+    limparFavoritos.hidden = false;
+
+    livrosFavoritos.forEach(function(livro) {
+
+        const item = document.createElement("div");
+        item.classList.add("favorito-item");
+
+        const imagem = document.createElement("img");
+        imagem.classList.add("favorito-item__imagem");
+        imagem.src = livro.imagem;
+        imagem.alt = "Capa do livro " + livro.titulo;
+
+        const info = document.createElement("div");
+        info.classList.add("favorito-item__info");
+
+        const titulo = document.createElement("p");
+        titulo.classList.add("favorito-item__titulo");
+        titulo.textContent = livro.titulo;
+
+        const autor = document.createElement("p");
+        autor.classList.add("favorito-item__autor");
+        autor.textContent = livro.autor;
+
+        info.appendChild(titulo);
+        info.appendChild(autor);
+
+        const acoes = document.createElement("div");
+        acoes.classList.add("favorito-item__acoes");
+
+        const botaoVer = document.createElement("button");
+        botaoVer.type = "button";
+        botaoVer.classList.add("favorito-item__botao");
+        botaoVer.textContent = "Ver";
+        botaoVer.dataset.acao = "detalhes";
+        botaoVer.dataset.id = livro.id;
+
+        const botaoRemover = document.createElement("button");
+        botaoRemover.type = "button";
+        botaoRemover.classList.add("favorito-item__remover");
+        botaoRemover.textContent = "Remover";
+        botaoRemover.dataset.acao = "remover-favorito";
+        botaoRemover.dataset.id = livro.id;
+
+        acoes.appendChild(botaoVer);
+        acoes.appendChild(botaoRemover);
+
+        item.appendChild(imagem);
+        item.appendChild(info);
+        item.appendChild(acoes);
+
+        listaFavoritos.appendChild(item);
+
+    });
+
+}
+
 // abrir e fechat o painel de pesquisa
 
 botaoAbrirPesquisa.addEventListener("click", function() {
@@ -312,8 +476,44 @@ botaoAbrirPesquisa.addEventListener("click", function() {
     );
 
     if (painelFechado) {
+        painelFavoritos.hidden = true;
+        botaoAbrirFavoritos.setAttribute("aria-expanded", "false");
         campoPesquisa.focus();
     }
+
+});
+
+
+// abrir e fechar o painel de favoritos
+
+botaoAbrirFavoritos.addEventListener("click", function() {
+
+    const painelFechado = painelFavoritos.hidden;
+
+    painelFavoritos.hidden = !painelFechado;
+
+    botaoAbrirFavoritos.setAttribute(
+        "aria-expanded",
+        String(painelFechado)
+    );
+
+    if (painelFechado) {
+        painelPesquisa.hidden = true;
+        botaoAbrirPesquisa.setAttribute("aria-expanded", "false");
+    }
+
+});
+
+
+// limpar lista de favoritos
+
+limparFavoritos.addEventListener("click", function() {
+
+    favoritos = [];
+
+    salvarFavoritos();
+    atualizarCatalogo();
+    renderizarFavoritos();
 
 });
 
@@ -426,11 +626,41 @@ function abrirDetalhes(id) {
     const descricao = document.createElement("p");
     descricao.textContent = livro.descricao;
 
+    const botaoFavorito = document.createElement("button");
+    botaoFavorito.type = "button";
+    botaoFavorito.classList.add("livro-card__favorito", "modal-livro__favorito");
+
+    const estaFavoritado = ehFavorito(livro.id);
+
+    if (estaFavoritado) {
+        botaoFavorito.classList.add("favoritado");
+        botaoFavorito.textContent = "♥ Remover dos favoritos";
+    } else {
+        botaoFavorito.textContent = "♡ Adicionar aos favoritos";
+    }
+
+    botaoFavorito.addEventListener("click", function() {
+
+        alternarFavorito(livro.id);
+
+        const agoraFavoritado = ehFavorito(livro.id);
+
+        if (agoraFavoritado) {
+            botaoFavorito.classList.add("favoritado");
+            botaoFavorito.textContent = "♥ Remover dos favoritos";
+        } else {
+            botaoFavorito.classList.remove("favoritado");
+            botaoFavorito.textContent = "♡ Adicionar aos favoritos";
+        }
+
+    });
+
     conteudoModal.appendChild(imagem);
     conteudoModal.appendChild(titulo);
     conteudoModal.appendChild(autor);
     conteudoModal.appendChild(categoria);
     conteudoModal.appendChild(descricao);
+    conteudoModal.appendChild(botaoFavorito);
 
     modalLivro.showModal();
 
@@ -441,15 +671,44 @@ function abrirDetalhes(id) {
 
 listaLivros.addEventListener("click", function(event) {
 
-    const botao = event.target.closest('[data-acao="detalhes"]');
+    const botaoDetalhes = event.target.closest('[data-acao="detalhes"]');
 
-    if (!botao) {
+    if (botaoDetalhes) {
+        const id = botaoDetalhes.dataset.id;
+        abrirDetalhes(id);
         return;
     }
 
-    const id = botao.dataset.id;
+    const botaoFavorito = event.target.closest('[data-acao="favoritar"]');
 
-    abrirDetalhes(id);
+    if (botaoFavorito) {
+        const id = botaoFavorito.dataset.id;
+        alternarFavorito(id);
+    }
+
+});
+
+
+// eventos do painel de favoritos
+
+listaFavoritos.addEventListener("click", function(event) {
+
+    const botaoDetalhes = event.target.closest('[data-acao="detalhes"]');
+
+    if (botaoDetalhes) {
+        const id = botaoDetalhes.dataset.id;
+        painelFavoritos.hidden = true;
+        botaoAbrirFavoritos.setAttribute("aria-expanded", "false");
+        abrirDetalhes(id);
+        return;
+    }
+
+    const botaoRemover = event.target.closest('[data-acao="remover-favorito"]');
+
+    if (botaoRemover) {
+        const id = botaoRemover.dataset.id;
+        alternarFavorito(id);
+    }
 
 });
 
@@ -479,13 +738,12 @@ formularioClube.addEventListener("submit", function(event) {
 
     const nome = document.getElementById("nome").value.trim();
 
-    mensagemInscricao.textContent =
-        "Obrigado pela inscrição, " + nome +
-        "! Você agora faz parte do nosso clube de leitura.";
+    mensagemInscricao.innerHTML = "<div><h1>Clube do livro</h1><p>Seja bem-vindo " + nome + " ao nosso clube, o livro desse mês é O Código Da Vinci</p> </div>"
 
     formularioClube.reset();
 
 });
-//inicializa o catalogo
+//inicializa o catalogo e favoritos
 
 atualizarCatalogo();
+renderizarFavoritos();

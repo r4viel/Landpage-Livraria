@@ -23,6 +23,13 @@
                     <line x1="17" y1="17" x2="21" y2="21"></line>
                 </svg>
             </button>
+
+            <button class="header__favorites-toggle" aria-label="Abrir lista de favoritos" id="abrir-favoritos" type="button" aria-expanded="false" aria-controls="painel-favoritos">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke-width="1.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <span class="header__favorites-count" id="contador-favoritos">0</span>
+            </button>
             
             <div class="header__search-panel" id="painel-pesquisa" hidden>
 
@@ -48,6 +55,18 @@
 
                 <button type="button" class="header__clear-search" id="limpar-filtros">
                     Limpar pesquisa e filtros
+                </button>
+            </div>
+
+            <div class="header__favorites-panel" id="painel-favoritos" hidden>
+                <h2 class="header__favorites-title">Meus Favoritos</h2>
+
+                <div class="header__favorites-list" id="lista-favoritos" aria-live="polite">
+                    <!-- Os livros favoritos serão inseridos aqui dinamicamente -->
+                </div>
+
+                <button type="button" class="header__clear-favorites" id="limpar-favoritos" hidden>
+                    Limpar favoritos
                 </button>
             </div>
         </nav>
@@ -107,7 +126,8 @@
 
                 <button type="submit" class="btn btn--secondary">Inscrever-se</button>
             </form>
-            <p id="mensagem-inscricao" aria-live="polite"></p>
+            <div id="mensagem-inscricao">
+            </div>
         </section>
     </main>
     <dialog class="modal-livro" id="modal-livro">
