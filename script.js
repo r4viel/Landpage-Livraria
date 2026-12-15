@@ -1,143 +1,3 @@
-// array dos livros
-
-const livros = [
-    {
-        id: 1,
-        titulo: "O Senhor dos Anéis",
-        autor: "J. R. R. Tolkien",
-        categoria: "Fantasia",
-        imagem: "img/senhor-dos-aneis.jpg",
-        descricao: "Uma aventura épica que acompanha Frodo em uma jornada para destruir um poderoso anel.",
-        destaque: true
-    },
-    {
-        id: 2,
-        titulo: "1984",
-        autor: "George Orwell",
-        categoria: "Mistério",
-        imagem: "img/1984.jpg",
-        descricao: "Uma história sobre uma sociedade controlada por um governo totalitário, onde a liberdade é limitada.",
-        destaque: true
-    },
-    {
-        id: 3,
-        titulo: "O Pequeno Príncipe",
-        autor: "Antoine de Saint-Exupéry",
-        categoria: "Fantasia",
-        imagem: "img/o-pequeno-principe.jpg",
-        descricao: "Um pequeno príncipe viaja por diferentes planetas e aprende importantes lições sobre amizade e amor.",
-        destaque: true
-    },
-    {
-        id: 4,
-        titulo: "O Iluminado",
-        autor: "Stephen King",
-        categoria: "Terror",
-        imagem: "img/o-iluminado.jpg",
-        descricao: "Uma família passa uma temporada em um hotel isolado, onde acontecimentos misteriosos começam a surgir.",
-        destaque: false
-    },
-    {
-        id: 5,
-        titulo: "Drácula",
-        autor: "Bram Stoker",
-        categoria: "Terror",
-        imagem: "img/dracula.jpg",
-        descricao: "Um clássico da literatura que apresenta a história do misterioso Conde Drácula.",
-        destaque: false
-    },
-    {
-        id: 6,
-        titulo: "O Exorcista",
-        autor: "William Peter Blatty",
-        categoria: "Terror",
-        imagem: "img/o-exorcista.jpg",
-        descricao: "Uma história de suspense sobrenatural envolvendo uma família em busca de ajuda.",
-        destaque: false
-    },
-    {
-        id: 7,
-        titulo: "Orgulho e Preconceito",
-        autor: "Jane Austen",
-        categoria: "Romance",
-        imagem: "img/orgulho-e-preconceito.jpg",
-        descricao: "Elizabeth Bennet e o Sr. Darcy enfrentam diferenças sociais, julgamentos e sentimentos.",
-        destaque: false
-    },
-    {
-        id: 8,
-        titulo: "É Assim que Termina",
-        autor: "Colleen Hoover",
-        categoria: "Romance",
-        imagem: "img/e-assim-que-termina.jpg",
-        descricao: "Lily precisa enfrentar escolhas difíceis enquanto busca construir um futuro diferente.",
-        destaque: false
-    },
-    {
-        id: 9,
-        titulo: "A Culpa é das Estrelas",
-        autor: "John Green",
-        categoria: "Romance",
-        imagem: "img/a-culpa-e-das-estrelas.jpg",
-        descricao: "Hazel e Augustus se conhecem em um grupo de apoio e desenvolvem uma amizade especial.",
-        destaque: false
-    },
-    {
-        id: 10,
-        titulo: "E Não Sobrou Nenhum",
-        autor: "Agatha Christie",
-        categoria: "Mistério",
-        imagem: "img/e-nao-sobrou-nenhum.jpg",
-        descricao: "Dez pessoas são convidadas para uma ilha e passam a descobrir segredos surpreendentes.",
-        destaque: false
-    },
-    {
-        id: 11,
-        titulo: "O Código Da Vinci",
-        autor: "Dan Brown",
-        categoria: "Mistério",
-        imagem: "img/o-codigo-da-vinci.jpg",
-        descricao: "Robert Langdon investiga uma sequência de enigmas ligados a obras de arte e acontecimentos históricos.",
-        destaque: false
-    },
-    {
-        id: 12,
-        titulo: "A Garota no Trem",
-        autor: "Paula Hawkins",
-        categoria: "Mistério",
-        imagem: "img/a-garota-no-trem.jpg",
-        descricao: "Uma mulher se envolve em um mistério após observar acontecimentos durante suas viagens de trem.",
-        destaque: false
-    },
-    {
-        id: 13,
-        titulo: "O Nome do Vento",
-        autor: "Patrick Rothfuss",
-        categoria: "Fantasia",
-        imagem: "img/o-nome-do-vento.jfif",
-        descricao: "Kvothe conta sua trajetória, desde a infância até se tornar conhecido por suas habilidades extraordinárias.",
-        destaque: false
-    },
-    {
-        id: 14,
-        titulo: "Harry Potter e a Pedra Filosofal",
-        autor: "J. K. Rowling",
-        categoria: "Fantasia",
-        imagem: "img/harry-potter.jpg",
-        descricao: "Harry descobre que é um bruxo e começa uma nova vida na Escola de Magia e Bruxaria de Hogwarts.",
-        destaque: false
-    },
-    {
-        id: 15,
-        titulo: "A Guerra dos Tronos",
-        autor: "George R. R. Martin",
-        categoria: "Fantasia",
-        imagem: "img/a-guerra-dos-tronos.jpg",
-        descricao: "Famílias poderosas disputam o controle de um reino marcado por conflitos e alianças.",
-        destaque: false
-    }
-];
-
 // elementos do html
 
 const listaLivros = document.getElementById("catalogo-cards");
@@ -165,11 +25,226 @@ const formularioClube = document.getElementById("formulario-clube");
 const mensagemInscricao = document.getElementById("mensagem-inscricao");
 
 
+// imagem padrao quando o livro da api nao tiver capa
+
+const imagemPadrao =
+    "data:image/svg+xml;charset=UTF-8," +
+    encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="280" viewBox="0 0 200 280">' +
+        '<rect width="200" height="280" fill="#f5f0fa"/>' +
+        '<rect x="16" y="16" width="168" height="248" rx="8" fill="#e2d9f3"/>' +
+        '<text x="100" y="145" font-family="Segoe UI, sans-serif" font-size="16" font-weight="bold" fill="#5a189a" text-anchor="middle">Sem capa</text>' +
+        '</svg>'
+    );
+
+
+// categorias da api open library
+
+const categoriasAPI = [
+    { nome: "Fantasia", assunto: "fantasy" },
+    { nome: "Terror", assunto: "horror" },
+    { nome: "Romance", assunto: "romance" },
+    { nome: "Mistério", assunto: "mystery" }
+];
+
+
 // variaveis de contole
 
+let livros = [];
+let livrosCatalogo = [];
 let termoPesquisa = "";
 let categoriaSelecionada = "Todas";
 let favoritos = carregarFavoritos();
+
+
+// carregar catalogo pela api open library
+
+async function carregarCatalogoAPI() {
+
+    listaLivros.innerHTML = "";
+    mensagemResultados.textContent = "Carregando livros da biblioteca...";
+
+    try {
+
+        const requisicoes = categoriasAPI.map(function(categoria) {
+
+            const url = "https://openlibrary.org/subjects/" + categoria.assunto + ".json?limit=4";
+
+            return fetch(url)
+                .then(function(resposta) {
+                    if (!resposta.ok) {
+                        throw new Error("Erro ao buscar categoria " + categoria.nome);
+                    }
+                    return resposta.json();
+                })
+                .then(function(dados) {
+
+                    const obras = dados.works || [];
+
+                    return obras.map(function(obra, indice) {
+
+                        const autor = obra.authors && obra.authors.length > 0
+                            ? obra.authors[0].name
+                            : "Autor desconhecido";
+
+                        const imagem = obra.cover_id
+                            ? "https://covers.openlibrary.org/b/id/" + obra.cover_id + "-M.jpg"
+                            : imagemPadrao;
+
+                        const ano = obra.first_publish_year
+                            ? obra.first_publish_year
+                            : "Não informado";
+
+                        return {
+                            id: obra.key,
+                            titulo: obra.title,
+                            autor: autor,
+                            categoria: categoria.nome,
+                            imagem: imagem,
+                            ano: ano,
+                            descricao: "",
+                            destaque: indice === 0
+                        };
+
+                    });
+
+                });
+
+        });
+
+        const resultados = await Promise.all(requisicoes);
+        const listaCombinada = [];
+        const idsAdicionados = [];
+
+        resultados.forEach(function(grupo) {
+            grupo.forEach(function(livro) {
+                if (!idsAdicionados.includes(livro.id)) {
+                    idsAdicionados.push(livro.id);
+                    listaCombinada.push(livro);
+                }
+            });
+        });
+
+        livrosCatalogo = listaCombinada;
+        livros = livrosCatalogo.slice();
+
+        atualizarCatalogo();
+
+    } catch (erro) {
+
+        mensagemResultados.textContent =
+            "Não foi possível carregar os livros da API. Tente novamente mais tarde.";
+
+    }
+
+}
+
+
+// buscar livros na api pela pesquisa
+
+async function buscarLivrosAPI(termo) {
+
+    listaLivros.innerHTML = "";
+    mensagemResultados.textContent = "Pesquisando livros na API...";
+
+    try {
+
+        const url =
+            "https://openlibrary.org/search.json?q=" +
+            encodeURIComponent(termo) +
+            "&limit=12&fields=key,title,author_name,cover_i,first_publish_year";
+
+        const resposta = await fetch(url);
+
+        if (!resposta.ok) {
+            throw new Error("Erro na pesquisa da API");
+        }
+
+        const dados = await resposta.json();
+        const docs = dados.docs || [];
+
+        livros = docs.map(function(doc) {
+
+            const autor = doc.author_name && doc.author_name.length > 0
+                ? doc.author_name[0]
+                : "Autor desconhecido";
+
+            const imagem = doc.cover_i
+                ? "https://covers.openlibrary.org/b/id/" + doc.cover_i + "-M.jpg"
+                : imagemPadrao;
+
+            const ano = doc.first_publish_year
+                ? doc.first_publish_year
+                : "Não informado";
+
+            return {
+                id: doc.key,
+                titulo: doc.title,
+                autor: autor,
+                categoria: "Pesquisa",
+                imagem: imagem,
+                ano: ano,
+                descricao: "",
+                destaque: false
+            };
+
+        });
+
+        renderizarLivros(livros);
+
+    } catch (erro) {
+
+        livros = livrosCatalogo.slice();
+        atualizarCatalogo();
+
+    }
+
+}
+
+
+// buscar descricao completa do livro na api
+
+async function buscarDescricaoAPI(livro) {
+
+    if (livro.descricao) {
+        return livro.descricao;
+    }
+
+    try {
+
+        const resposta = await fetch("https://openlibrary.org" + livro.id + ".json");
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao carregar descrição");
+        }
+
+        const dados = await resposta.json();
+
+        let textoDescricao = "";
+
+        if (typeof dados.description === "string") {
+            textoDescricao = dados.description;
+        } else if (dados.description && dados.description.value) {
+            textoDescricao = dados.description.value;
+        }
+
+        if (!textoDescricao) {
+            textoDescricao =
+                "Obra publicada em " + (livro.ano || "ano não informado") +
+                ". Categoria: " + livro.categoria + ".";
+        }
+
+        livro.descricao = textoDescricao;
+
+        return textoDescricao;
+
+    } catch (erro) {
+
+        return "Obra publicada em " + (livro.ano || "ano não informado") + ".";
+
+    }
+
+}
 
 
 // carregar e salvar favoritos
@@ -183,7 +258,16 @@ function carregarFavoritos() {
     }
 
     try {
-        return JSON.parse(dados);
+        const listaSalva = JSON.parse(dados);
+
+        if (!Array.isArray(listaSalva)) {
+            return [];
+        }
+
+        return listaSalva.filter(function(item) {
+            return item && typeof item === "object" && item.id;
+        });
+
     } catch (erro) {
         return [];
     }
@@ -196,25 +280,51 @@ function salvarFavoritos() {
 
 }
 
+function buscarLivroPorId(id) {
+
+    const idTexto = String(id);
+
+    const livroNoCatalogo = livros.find(function(item) {
+        return String(item.id) === idTexto;
+    });
+
+    if (livroNoCatalogo) {
+        return livroNoCatalogo;
+    }
+
+    return favoritos.find(function(item) {
+        return String(item.id) === idTexto;
+    });
+
+}
+
 function ehFavorito(id) {
 
-    return favoritos.includes(Number(id));
+    const idTexto = String(id);
+
+    return favoritos.some(function(item) {
+        return String(item.id) === idTexto;
+    });
 
 }
 
 function alternarFavorito(id) {
 
-    const idNumero = Number(id);
+    const idTexto = String(id);
 
-    if (ehFavorito(idNumero)) {
+    if (ehFavorito(idTexto)) {
 
         favoritos = favoritos.filter(function(item) {
-            return item !== idNumero;
+            return String(item.id) !== idTexto;
         });
 
     } else {
 
-        favoritos.push(idNumero);
+        const livro = buscarLivroPorId(idTexto);
+
+        if (livro) {
+            favoritos.push(livro);
+        }
 
     }
 
@@ -387,13 +497,9 @@ function renderizarFavoritos() {
 
     listaFavoritos.innerHTML = "";
 
-    const livrosFavoritos = livros.filter(function(livro) {
-        return ehFavorito(livro.id);
-    });
+    contadorFavoritos.textContent = favoritos.length;
 
-    contadorFavoritos.textContent = livrosFavoritos.length;
-
-    if (livrosFavoritos.length === 0) {
+    if (favoritos.length === 0) {
 
         const mensagemVazia = document.createElement("p");
         mensagemVazia.classList.add("favoritos-vazio");
@@ -408,7 +514,7 @@ function renderizarFavoritos() {
 
     limparFavoritos.hidden = false;
 
-    livrosFavoritos.forEach(function(livro) {
+    favoritos.forEach(function(livro) {
 
         const item = document.createElement("div");
         item.classList.add("favorito-item");
@@ -536,7 +642,7 @@ formPesquisa.addEventListener("submit", function(event) {
         return;
     }
 
-    atualizarCatalogo();
+    buscarLivrosAPI(termoPesquisa);
 
 });
 
@@ -544,6 +650,10 @@ formPesquisa.addEventListener("submit", function(event) {
 campoPesquisa.addEventListener("input", function() {
 
     termoPesquisa = campoPesquisa.value.trim();
+
+    if (termoPesquisa === "") {
+        livros = livrosCatalogo.slice();
+    }
 
     atualizarCatalogo();
 
@@ -557,6 +667,7 @@ botoesCategoria.forEach(function(botao) {
     botao.addEventListener("click", function() {
 
         categoriaSelecionada = botao.dataset.category;
+        livros = livrosCatalogo.slice();
 
         botoesCategoria.forEach(function(item) {
             item.classList.remove("ativo");
@@ -581,6 +692,8 @@ limparFiltros.addEventListener("click", function() {
 
     categoriaSelecionada = "Todas";
 
+    livros = livrosCatalogo.slice();
+
     botoesCategoria.forEach(function(botao) {
 
         botao.classList.remove("ativo");
@@ -597,11 +710,9 @@ limparFiltros.addEventListener("click", function() {
 
 //abrir detalhes do livro
 
-function abrirDetalhes(id) {
+async function abrirDetalhes(id) {
 
-    const livro = livros.find(function(item) {
-        return item.id === Number(id);
-    });
+    const livro = buscarLivroPorId(id);
 
     if (!livro) {
         return;
@@ -624,7 +735,7 @@ function abrirDetalhes(id) {
     categoria.textContent = "Categoria: " + livro.categoria;
 
     const descricao = document.createElement("p");
-    descricao.textContent = livro.descricao;
+    descricao.textContent = livro.descricao || "Carregando descrição...";
 
     const botaoFavorito = document.createElement("button");
     botaoFavorito.type = "button";
@@ -663,6 +774,11 @@ function abrirDetalhes(id) {
     conteudoModal.appendChild(botaoFavorito);
 
     modalLivro.showModal();
+
+    if (!livro.descricao) {
+        const textoDescricao = await buscarDescricaoAPI(livro);
+        descricao.textContent = textoDescricao;
+    }
 
 }
 
@@ -730,6 +846,25 @@ modalLivro.addEventListener("click", function(event) {
 
 });
 
+//sorteador clube de leitura
+function sortearNumeros(quantidade, min, max) {
+    const resultado = [];
+    while (resultado.length < quantidade) {
+        const n = Math.floor(Math.random() * (max - min + 1)) + min;
+        if (!resultado.includes(n)) resultado.push(n);
+    }
+    return resultado.sort(function(a, b) {
+        return a - b;
+    });
+}
+
+//função chamar nome
+function chamarNome(posicaoSorteada) {
+    const livro = livros[posicaoSorteada - 1];
+
+    return livro ? livro.titulo : "";
+}
+
 //form clube de leitura
 
 formularioClube.addEventListener("submit", function(event) {
@@ -737,13 +872,17 @@ formularioClube.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const nome = document.getElementById("nome").value.trim();
+    const posicaoSorteada = livros.length > 0
+        ? sortearNumeros(1, 1, livros.length)[0]
+        : 0;
+    const livroEscolhido = chamarNome(posicaoSorteada);
 
-    mensagemInscricao.innerHTML = "<div><h1>Clube do livro</h1><p>Seja bem-vindo " + nome + " ao nosso clube, o livro desse mês é O Código Da Vinci</p> </div>"
+    mensagemInscricao.innerHTML = "<div><h1>Clube do livro</h1><p>Seja bem-vindo " + nome + " ao nosso clube, o livro desse mês é " + livroEscolhido + "</p></div>";
 
     formularioClube.reset();
 
 });
-//inicializa o catalogo e favoritos
+//inicializa o catalogo pela api e favoritos
 
-atualizarCatalogo();
+carregarCatalogoAPI();
 renderizarFavoritos();
