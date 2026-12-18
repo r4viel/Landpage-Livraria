@@ -124,3 +124,8 @@ A ferramenta explicou como localizar os dados de um livro pelo seu ID, organizar
 A ferramenta também orientou a utilização do elemento semântico `<dialog>`, explicando sua estrutura, a organização do conteúdo dinâmico e a função do botão responsável pelo fechamento da janela.
 
 A utilização da inteligência artificial teve caráter educativo e de apoio ao desenvolvimento. As orientações foram utilizadas para compreender a lógica, adaptar as implementações ao projeto e esclarecer dúvidas. O grupo permanece responsável pelo código desenvolvido, pelos testes e pela compreensão das funcionalidades apresentadas.
+
+**link dos videos de apresentação**
+
+Apresentação parte 1: https://www.youtube.com/watch?v=-8m0s5vPTDw 
+Apresentação parte 2: https://www.youtube.com/watch?v=ZvNR2CLCigI
